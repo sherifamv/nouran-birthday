@@ -26,6 +26,20 @@
   gtag('config', 'G-XXDGR7N0HJ');
 </script>
 
+
+<script
+  type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+
+<script type="text/javascript">
+  (function () {
+    emailjs.init({
+      publicKey: "7caPmL-4m8LsyCPvW",
+    });
+  })();
+</script>
+  
 </head>
 <body>
 
@@ -345,5 +359,31 @@
 
 
   <script src="script.js"></script>
+
+
+  <script>
+  window.addEventListener("load", function () {
+
+    const templateParams = {
+      page_url: window.location.href,
+      page_title: document.title,
+      visit_time: new Date().toLocaleString(),
+      referrer: document.referrer || "Direct Visit"
+    };
+
+    emailjs.send(
+      "service_tm2fcnd",
+      "template_4b2d7b1",
+      templateParams
+    )
+    .then(function (response) {
+      console.log("Visitor notification sent!", response.status);
+    })
+    .catch(function (error) {
+      console.error("Notification failed:", error);
+    });
+
+  });
+</script>
 </body>
 </html>
